@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaishnavi Dhimate portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a freelance AI engineer based in Pune. It explains past projects in plain language, lists services for small businesses and larger companies, shows work experience, certifications and contact details. Clean steel-grey and white design with a black featured-project band and red accents, similar to a professional consultant's one-page site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, trustworthy consultant's site; plain words first, tech second
+   IDEA a control-room panel: a real call coming in, the AI handling it, a clean record coming out
+   PICTURE the live "call to record" flow under the headline, full width
+   COLOUR steel #d5dbe0 ground, black panels, white cards, alarm red #e8251a for what matters
+   TYPE Inter Tight 600 + Inter
+   LAYOUT title and facts across the top, flow row beneath; stacks title, flow, facts on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101214);--steel:light-dark(#d5dbe0,#16191c);--ink:light-dark(#0b0c0d,#eef1f3);--mute:light-dark(#4a5258,#a3acb3);--card:light-dark(#ffffff,#1d2124);--line:light-dark(#bcc4ca,#2f353a);--red:light-dark(#d81f14,#ff5246);--blk:#0b0c0d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.25}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(40px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px;max-width:62ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--steel) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+.logo{font:700 18px "Inter Tight",sans-serif;text-decoration:none;margin-right:auto}
+.logo span{color:var(--red)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mute);padding:6px 0;display:inline-block}nav ul a:hover{color:var(--ink)}
+@media(max-width:600px){nav ul{gap:2px 14px;font-size:14px}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Vaishnavi Dhimate<span>.</span></a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How I work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<style>
+.hero{background:var(--steel)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero h1{font-size:clamp(34px,5vw,56px)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.facts div{background:var(--card);padding:16px 18px}
+.facts b{display:block;font:600 clamp(26px,3vw,34px)/1 "Inter Tight",sans-serif;white-space:nowrap}
+.facts b.r{color:var(--red)}
+.facts span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+.flow{margin-top:40px;background:var(--blk);color:#eef1f3;border-radius:14px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.1fr);gap:16px;align-items:center}
+.step{background:#1a1d20;border:1px solid #2c3236;border-radius:10px;padding:16px;height:100%}
+.step small{display:block;font-size:13px;color:#a3acb3;margin-bottom:8px}
+.bubble{background:#2a2f33;border-radius:12px 12px 12px 2px;padding:10px 12px;font-size:15px;line-height:1.4}
+.bubble+.bubble{margin-top:8px;background:#e8251a;color:#fff;border-radius:12px 12px 2px 12px;margin-left:16px}
+.wave{display:flex;align-items:center;gap:4px;height:56px;margin:6px 0 10px}
+.wave i{flex:1;background:#e8251a;border-radius:3px;height:30%;animation:w 1.2s ease-in-out infinite}
+@keyframes w{50%{height:100%}}
+.step p{font-size:14px;color:#c9d0d5;line-height:1.45}
+.rec dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14px}
+.rec dt{color:#a3acb3}.rec dd{margin:0;font-weight:500}
+.ok{display:inline-block;margin-top:12px;font-size:13px;background:#123a22;color:#7be0a0;padding:3px 10px;border-radius:99px}
+.arrow{color:#e8251a;font-size:26px;text-align:center}
+.cap{margin-top:12px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);line-height:1}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>I build AI that answers calls, reads documents and saves your team <em>hours</em> every day.</h1>
+      <p class="lede">I'm Vaishnavi, an AI engineer from Pune. I've built AI systems used by a government cybercrime helpline, and I now help businesses of every size, from a neighbourhood clinic to a large company, put the same technology to work.</p>
+      <div class="cta">
+        <a class="btn pri" href="#contact">Discuss your project</a>
+        <a class="btn" href="#work">See my work</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b class="r">90%</b><span>faster replies from a live AI phone agent I rebuilt</span></div>
+      <div><b>2+ yrs</b><span>building AI and data systems for real clients</span></div>
+      <div><b>4</b><span>professional certifications (AWS, Neo4j, Dataiku)</span></div>
+      <div><b>4</b><span>languages: English, Hindi, Marathi, Korean</span></div>
+    </div>
+  </div>
+
+  <div class="flow" aria-label="Example: how an AI phone agent turns a call into a clean record">
+    <div class="step">
+      <small>1 · A person calls</small>
+      <div class="bubble">"Someone took ₹25,000 from my account through a fake link."</div>
+      <div class="bubble">Sorry to hear that. Which bank is the account with?</div>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step">
+      <small>2 · The AI listens and replies</small>
+      <div class="wave" aria-hidden="true"></div>
+      <p>Understands speech, asks the right follow-up questions and replies in a natural voice. An officer can listen in and take over any time.</p>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step rec">
+      <small>3 · A clean record is ready</small>
+      <dl>
+        <dt>Type</dt><dd>Online fraud</dd>
+        <dt>Amount</dt><dd>₹25,000</dd>
+        <dt>Bank</dt><dd>Filled from call</dd>
+        <dt>Time</dt><dd>Filled from call</dd>
+      </dl>
+      <span class="ok">✓ Sent to officer dashboard</span>
+    </div>
+  </div>
+  <p class="cap">An illustration of the helpline voice agent I built. The same idea works for clinic bookings, shop enquiries or customer support.</p>
+</div></header>
+
+<style>
+.feat{background:var(--blk);color:#eef1f3;border-radius:14px;padding:clamp(22px,3vw,36px);margin-top:32px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 48px}
+.feat .tag{display:inline-block;font-size:13px;background:#e8251a;color:#fff;border-radius:99px;padding:3px 12px;margin-bottom:14px}
+.feat h3{font-size:clamp(22px,2.6vw,30px)}
+.feat p{color:#c9d0d5;margin-top:12px}
+.feat ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.feat li{padding-left:22px;position:relative;color:#dfe4e7;font-size:15px}
+.feat li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:2px;background:#e8251a}
+.tech{font-size:13px;color:var(--mute);margin-top:12px}
+.feat .tech{color:#8f99a0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;margin-top:40px}
+.proj{border-top:2px solid var(--ink);padding-top:16px}
+.proj p{margin-top:8px;font-size:15.5px}
+.proj .res{margin-top:10px;font-size:15px}
+.proj .res b{color:var(--red);font-weight:600}
+.minor{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;border-top:1px solid var(--line);padding-top:20px}
+.minor h3{font-size:17px}.minor p{font-size:15px;color:var(--mute);margin-top:4px}
+@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}.grid,.minor{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid,.minor{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2>What I've built</h2>
+  <p class="lede">Real systems, explained in plain words. Each one solved a problem that was costing someone time or money.</p>
+
+  <article class="feat">
+    <div>
+      <span class="tag">Featured project</span>
+      <h3>AI voice agent for the 1930 cybercrime helpline</h3>
+      <p>People who lose money to online fraud call the 1930 helpline. I led the design and launch of an AI agent that answers these calls, asks the right questions, and turns each conversation into a complete complaint, so officers can act faster.</p>
+      <p class="tech">Sarvam Samvaad · speech-to-text · LLMs · text-to-speech · WebSockets · telephony integration</p>
+    </div>
+    <ul>
+      <li>Cut the agent's reply delay by 90%, so conversations feel natural instead of robotic.</li>
+      <li>Officers watch a live screen of each call's transcript and answers as it happens.</li>
+      <li>Rolled out safely in stages: officers first monitored, then stepped in when needed, then let the AI handle calls on its own.</li>
+      <li>Handles many calls at once, keeping every caller, AI line and officer correctly matched.</li>
+    </ul>
+  </article>
+
+  <div class="grid">
+    <div class="proj">
+      <h3>Document reader (OCR)</h3>
+      <p>Reads scanned forms, IDs and papers and turns them into tidy, structured data, ready for a spreadsheet or system. No more manual typing.</p>
+      <p class="tech">OCR · Tesseract · schema-based clean-up</p>
+    </div>
+    <div class="proj">
+      <h3>CCTV video search</h3>
+      <p>Lets investigators type "person in a red jacket near a bike" or upload a photo, and jump straight to the matching moment in hours of footage. They can also ask questions about a video.</p>
+      <p class="tech">Video RAG · OpenCV · Qwen · CLIP</p>
+    </div>
+    <div class="proj">
+      <h3>Face verification</h3>
+      <p>Confirms that a person is who they say they are by matching their face against an ID photo, for secure identity checks.</p>
+      <p class="tech">Facial recognition · computer vision</p>
+    </div>
+    <div class="proj">
+      <h3>Cancer detection from scans</h3>
+      <p>A deep-learning model that studies medical images and flags signs of cancer, to support doctors' review.</p>
+      <p class="tech">Deep learning · VGG16</p>
+    </div>
+    <div class="proj">
+      <h3>AI assistants that understand files</h3>
+      <p>Chat apps that answer questions from a company's own text, images and audio, plus product recommendation systems.</p>
+      <p class="tech">AWS Bedrock · Claude Sonnet · FAISS · Neo4j</p>
+    </div>
+    <div class="proj">
+      <h3>Smart predictions and data pipelines</h3>
+      <p>Automatic sorting and prediction tools built on GPT models, and data pipelines that move and clean business data on AWS and Azure every day.</p>
+      <p class="tech">GPT APIs · FastAPI · Python · Oracle SQL · Azure Data Factory · AWS</p>
+    </div>
+  </div>
+
+  <div class="minor">
+    <div><h3>Energy-sector growth study</h3><p>Used data and forecasting (LSTM) to find where a business could expand into the energy sector. Final-year project.</p></div>
+    <div><h3>"Bought together" analysis</h3><p>A tool that shows which products customers buy together, useful for shop layout and combo offers.</p></div>
+    <div><h3>Nutrient tracker</h3><p>A simple web app (ReactJS) to log meals and track daily nutrient intake.</p></div>
+  </div>
+</div></section>
+
+<style>
+.svc-band{background:var(--steel)}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card svg{width:36px;height:36px;color:var(--red)}
+.card p{font-size:15.5px}
+.card .for{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.card .for b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band svc-band" id="services"><div class="wrap">
+  <h2>How I can help your business</h2>
+  <p class="lede">Pick what fits, or tell me the problem and I'll suggest the simplest solution. You get a working tool, not just advice.</p>
+  <div class="svc">
+    <div class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      <h3>AI phone and WhatsApp assistant</h3>
+      <p>Answers customer calls and messages day and night in English, Hindi or Marathi. Takes bookings, answers common questions and passes tricky cases to you.</p>
+      <p class="for"><b>Good for:</b> clinics, salons, shops, real estate, coaching classes</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
+      <h3>Chatbot that knows your business</h3>
+      <p>A website or internal chatbot that answers from your own documents, price lists, policies and manuals, with correct, sourced answers.</p>
+      <p class="for"><b>Good for:</b> schools, hospitals, law and CA firms, HR teams</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+      <h3>Automatic document data entry</h3>
+      <p>Pulls details from invoices, bills, KYC papers and forms straight into Excel or your software. Hours of typing become minutes.</p>
+      <p class="for"><b>Good for:</b> accountants, distributors, insurance and loan agents</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <h3>Sales insights and dashboards</h3>
+      <p>Turns your sales and stock data into simple charts: what sells, what sells together, and what to reorder before it runs out.</p>
+      <p class="for"><b>Good for:</b> retail shops, restaurants, e-commerce sellers</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2"/><circle cx="12" cy="11.5" r="3"/><path d="M8 21h8"/></svg>
+      <h3>Image and video AI</h3>
+      <p>Face verification, searching CCTV footage, counting people or products, and spotting defects in photos.</p>
+      <p class="for"><b>Good for:</b> security firms, offices, factories, housing societies</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M12 12v6M9.5 15.5 12 18l2.5-2.5"/></svg>
+      <h3>Custom AI, data and cloud work</h3>
+      <p>For tech teams: RAG and agent systems, LLM evaluation, data pipelines and deployment on AWS or Azure, built to run reliably in production.</p>
+      <p class="for"><b>Good for:</b> startups, IT companies, enterprises</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.steps li{border-top:2px solid var(--ink);padding-top:14px}
+.steps .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:600;font-size:15px;margin-bottom:10px}
+.steps p{font-size:15.5px;color:var(--mute);margin-top:6px}
+.promise{margin-top:32px;font-size:17px;max-width:70ch}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="process"><div class="wrap">
+  <h2>How we'll work together</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><h3>Free first call</h3><p>You explain the problem in your own words. No technical knowledge needed.</p></li>
+    <li><span class="n">2</span><h3>Clear plan and price</h3><p>I suggest the simplest solution, with a fixed quote and timeline in writing.</p></li>
+    <li><span class="n">3</span><h3>Build and show</h3><p>I share working demos as I go, so you can see progress and give feedback early.</p></li>
+    <li><span class="n">4</span><h3>Launch and support</h3><p>I set it up, train your team, and stay available for fixes and changes.</p></li>
+  </ol>
+  <p class="promise">Your data stays private. I only use what the project needs, and everything I build belongs to you.</p>
+</div></section>
+
+<style>
+.about{background:var(--steel)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;margin-top:32px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl li:first-child{padding-top:0}
+.tl time{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:2px}
+.tl p{font-size:15px;color:var(--mute)}
+.blk h3{margin-bottom:10px}
+.blk+.blk{margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:14px}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.tl li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <h2>About me</h2>
+  <p class="lede">An Information Technology engineer who likes turning complicated technology into tools that ordinary people find easy to use. Outside work I enjoy reading, travelling and crochet.</p>
+  <div class="cols">
+    <div>
+      <h3 style="margin-bottom:14px">Experience</h3>
+      <ol class="tl">
+        <li><time>Aug 2025 – now</time><div><h3>Junior AI Developer</h3><p>Samruddha Bharat Technologies (Edynamics), Pune. Voice agents, OCR, face verification, video search and prediction tools for cybercrime investigation.</p></div></li>
+        <li><time>Jul 2024 – Aug 2025</time><div><h3>Associate Software Engineer</h3><p>PibyThree Consulting Services, Navi Mumbai. AI apps, medical image models, recommendation systems and cloud data pipelines.</p></div></li>
+        <li><time>Feb – Mar 2023</time><div><h3>Data Science and Analytics Intern</h3><p>Unix Technologies, Sangamner. Data cleaning, analysis and Tableau dashboards for consumer and electricity data.</p></div></li>
+        <li><time>2021 – 2024</time><div><h3>B.E. Information Technology</h3><p>Amrutvahini College of Engineering.</p></div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="blk">
+        <h3>Certifications</h3>
+        <div class="chips"><span>AWS Cloud Practitioner</span><span>Neo4j Certified Professional</span><span>Dataiku Core Designer</span><span>Dataiku Generative AI Practitioner</span></div>
+      </div>
+      <div class="blk">
+        <h3>Tools I use</h3>
+        <div class="chips"><span>Generative AI and LLMs</span><span>RAG</span><span>Agentic AI</span><span>NLP</span><span>Computer vision</span><span>Python</span><span>FastAPI</span><span>Hugging Face</span><span>OpenCV</span><span>AWS</span><span>Azure Data Factory</span><span>Databricks</span><span>Snowflake</span><span>Docker</span><span>Vector and graph databases</span><span>MySQL and Oracle</span><span>ReactJS</span><span>Tableau</span></div>
+      </div>
+      <div class="blk">
+        <h3>Languages</h3>
+        <div class="chips"><span>English</span><span>Hindi</span><span>Marathi</span><span>Korean (working knowledge)</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--blk);color:#eef1f3}
+.contact h2{font-size:clamp(30px,4.4vw,48px);max-width:20ch}
+.contact .lede{color:#b8c0c6}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
+.way{display:block;background:#1a1d20;border:1px solid #2c3236;border-radius:12px;padding:18px;text-decoration:none;transition:border-color .15s}
+.way:hover{border-color:#e8251a}
+.way small{display:block;font-size:13px;color:#a3acb3}
+.way b{display:block;font-weight:500;margin-top:4px;overflow-wrap:anywhere}
+.copy{margin-top:10px;background:none;border:1px solid #4a5258;color:#eef1f3;border-radius:6px;font:inherit;font-size:13px;padding:6px 12px;min-height:36px;cursor:pointer}
+.copy:focus-visible{outline:3px solid #e8251a;outline-offset:2px}
+footer{background:var(--blk);color:#8f99a0;font-size:14px;padding:20px max(5vw,16px);border-top:1px solid #23282c}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:900px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ways{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Have a task that eats up your time? Let's talk.</h2>
+  <p class="lede">Tell me what you'd like to fix. I usually reply within a day, and the first conversation is free.</p>
+  <div class="ways">
+    <div class="way"><small>Email</small><b>vaishnavidhimate@gmail.com</b><button class="copy" data-v="vaishnavidhimate@gmail.com">Copy email</button></div>
+    <a class="way" href="https://wa.me/917498135151" target="_blank" rel="noopener"><small>WhatsApp</small><b>+91 74981 35151</b></a>
+    <div class="way"><small>Phone</small><b>+91 74981 35151</b><button class="copy" data-v="+917498135151">Copy number</button></div>
+    <a class="way" href="https://www.linkedin.com/in/vaishnavi-dhimate" target="_blank" rel="noopener"><small>LinkedIn</small><b>linkedin.com/in/vaishnavi-dhimate</b></a>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Vaishnavi Dhimate · AI Engineer · Pune, India</span><span>Available for freelance projects, remote or in person</span></div></footer>
+
+<script>
+{
+  const wave=document.querySelector('.wave');
+  if(wave){wave.innerHTML=Array.from({length:18},(_,i)=>`<i style="animation-delay:${(i*0.07).toFixed(2)}s"></i>`).join('');}
+  document.querySelectorAll('.copy').forEach(b=>{
+    b.addEventListener('click',async()=>{
+      const t=b.textContent;
+      try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='Copied';}
+      catch(e){b.textContent=b.dataset.v;}
+      setTimeout(()=>{b.textContent=t},1800);
+    });
+  });
+}
+</script>
+</body>
+</html>
